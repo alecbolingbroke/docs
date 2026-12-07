@@ -23073,7 +23073,7 @@
           "type": "integer"
         },
         "subTotal": {
-          "description": "Subtotal = serviceCharge + sum of line items",
+          "description": "Subtotal = serviceCharge + sum of line item amounts, minus total discounts (serviceChargeDiscount + sum of item discounts)",
           "type": "number"
         },
         "taxAmount": {
@@ -23086,6 +23086,10 @@
         },
         "serviceCharge": {
           "description": "Base charge for this ticket.",
+          "type": "number"
+        },
+        "serviceChargeDiscount": {
+          "description": "Portion of the ticket's discounts applied to the service charge.",
           "type": "number"
         },
         "serviceTaxable": {
@@ -23135,6 +23139,10 @@
         "items": {
           "description": "An array of line items associated with this ticket",
           "type": "string"
+        },
+        "discounts": {
+          "description": "Discounts applied to this ticket. Each entry has discountID, discountTemplateID, name, isPercentage, percent, amount and isBundleDiscount (1 when the discount comes from a service bundle). For recurring tickets, discounts past their invoice limit are omitted. discountTemplateID and percent are 0 when not applicable.",
+          "type": "array"
         },
         "invoiceNumber": {
           "description": "The displayed Invoice #",
@@ -27762,6 +27770,10 @@
         },
         "amount": {
           "description": "amount",
+          "type": "number"
+        },
+        "discount": {
+          "description": "Portion of the ticket's discounts applied to this item.",
           "type": "number"
         },
         "productID": {
